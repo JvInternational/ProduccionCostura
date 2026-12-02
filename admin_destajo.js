@@ -31,7 +31,15 @@
           var fr = new FileReader();
           fr.onload = function () {
             var img = new Image();
-            img.onload = function () { resolve({ data: fr.result, w: img.naturalWidth, h: img.naturalHeight }); };
+            img.onload = function () {
+              /* El logotipo original es de 4500 px: se reduce y se aplana sobre blanco (JPEG) para que el PDF pese poco. */
+              try {
+                var k = Math.min(1, 640 / img.naturalWidth), cw = Math.max(1, Math.round(img.naturalWidth * k)), ch = Math.max(1, Math.round(img.naturalHeight * k));
+                var cv = document.createElement('canvas'); cv.width = cw; cv.height = ch;
+                var cx = cv.getContext('2d'); cx.fillStyle = '#ffffff'; cx.fillRect(0, 0, cw, ch); cx.drawImage(img, 0, 0, cw, ch);
+                resolve({ data: cv.toDataURL('image/jpeg', 0.92), fmt: 'JPEG', w: img.naturalWidth, h: img.naturalHeight });
+              } catch (e) { resolve({ data: fr.result, fmt: 'PNG', w: img.naturalWidth, h: img.naturalHeight }); }
+            };
             img.onerror = reject;
             img.src = fr.result;
           };
@@ -45,7 +53,7 @@
   /* ---------- Dibujo ---------- */
 
   function Pdf(jsPDF, logo) {
-    this.doc = new jsPDF({ orientation: 'landscape', unit: 'pt', format: 'a4' });
+    this.doc = new jsPDF({ orientation: 'landscape', unit: 'pt', format: 'a4', compress: true });
     this.W = this.doc.internal.pageSize.getWidth();
     this.H = this.doc.internal.pageSize.getHeight();
     this.M = 36;
@@ -72,7 +80,7 @@
     if (this.logo) {
       var maxW = 100, maxH = 30, r = Math.min(maxW / this.logo.w, maxH / this.logo.h);
       var w = this.logo.w * r, h = this.logo.h * r;
-      d.addImage(this.logo.data, 'PNG', this.M + (112 - w) / 2, 12 + (40 - h) / 2, w, h);
+      d.addImage(this.logo.data, this.logo.fmt || 'PNG', this.M + (112 - w) / 2, 12 + (40 - h) / 2, w, h);
     } else {
       this.color(C.band); this.font(9, true); d.text('JV INTERNATIONAL', this.M + 56, 36, { align: 'center' });
     }
