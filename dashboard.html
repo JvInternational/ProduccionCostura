@@ -369,6 +369,6 @@ function confinarTooltips(){
 window.addEventListener('pointermove',e=>{const card=e.target.closest&&e.target.closest('.chart');if(!card)return;card.querySelectorAll('.chart-tooltip,.chart-local-tip,.line-tooltip,.bar-tip').forEach(t=>{if(getComputedStyle(t).display==='none')return;const b=card.getBoundingClientRect(),r=t.getBoundingClientRect();let l=r.left-b.left,top=r.top-b.top;l=Math.max(6,Math.min(l,b.width-r.width-6));top=Math.max(6,Math.min(top,b.height-r.height-6));t.style.left=l+'px';t.style.top=top+'px';t.style.transform='none'})},true);
 </script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
-<script src="dashboard_pdf.js"></script>
+<script src="dashboard_pdf.js?v=20261201b"></script>
 </body>
 </html>
