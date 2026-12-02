@@ -213,4 +213,4 @@ async function saveHoliday(e){e.preventDefault();const fecha=$('h-fecha').value,
 async function loadOfficialHolidays(){const anio=Number($('h-anio').value);if(!anio)return show('Indica el año.',false);if(!confirm('¿Cargar los feriados oficiales de '+anio+'? Solo se agregan los que no existan; los ya registrados no se modifican.'))return;try{const d=await req('loadOfficialHolidays',{anio},true);$('h-year').value=anio;show(`Feriados oficiales de ${anio}: ${d.agregados} agregados, ${d.omitidos} ya existían.`,true);await loadHolidays()}catch(err){show(err.message,false)}}
 </script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
-<script src="admin_destajo.js?v=20261201a"></script></body></html>
+<script src="admin_destajo.js?v=20261201b"></script></body></html>
